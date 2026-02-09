@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Idea → Build</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #FAF8F5;
+  --bg-card: #FFFFFF;
+  --bg-warm: #F5F0EB;
+  --text-primary: #2C2825;
+  --text-secondary: #7A746D;
+  --text-muted: #A9A29A;
+  --accent: #D4763C;
+  --accent-hover: #C06830;
+  --accent-light: #F8EDE5;
+  --accent-glow: rgba(212, 118, 60, 0.12);
+  --border: #E8E3DD;
+  --border-focus: #D4763C;
+  --success: #5A8F65;
+  --success-light: #EDF5EE;
+  --tag-bg: #F0EBE5;
+  --shadow-sm: 0 1px 3px rgba(44, 40, 37, 0.06);
+  --shadow-md: 0 4px 16px rgba(44, 40, 37, 0.08);
+  --shadow-lg: 0 8px 32px rgba(44, 40, 37, 0.1);
+  --radius: 12px;
+  --radius-lg: 20px;
+  --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'DM Sans', -apple-system, sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---- LAYOUT ---- */
+.app-container {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 24px 80px;
+}
+
+/* ---- HEADER ---- */
+.header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeUp 0.6s ease-out;
+}
+
+.header-icon {
+  width: 56px;
+  height: 56px;
+  background: linear-gradient(135deg, var(--accent), #E8955A);
+  border-radius: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 20px rgba(212, 118, 60, 0.25);
+}
+
+.header h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+  letter-spacing: -0.02em;
+}
+
+.header p {
+  font-size: 1.05rem;
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+/* ---- PROGRESS ---- */
+.progress-container {
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s ease-out 0.1s both;
+}
+
+.progress-bar {
+  height: 4px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-bottom: 12px;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), #E8955A);
+  border-radius: 4px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* ---- QUESTION CARDS ---- */
+.question-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 36px 32px;
+  box-shadow: var(--shadow-sm);
+  animation: fadeUp 0.4s ease-out;
+  transition: box-shadow var(--transition);
+}
+
+.question-card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.question-number {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 16px;
+}
+
+.question-number .dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.question-card h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.4rem;
+  font-weight: 400;
+  margin-bottom: 8px;
+  color: var(--text-primary);
+}
+
+.question-card .hint {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  font-weight: 300;
+  line-height: 1.5;
+}
+
+.question-card .hint em {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+/* ---- FORM ELEMENTS ---- */
+textarea, input[type="text"] {
+  width: 100%;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--bg);
+  resize: vertical;
+  transition: all var(--transition);
+  line-height: 1.6;
+}
+
+textarea:focus, input[type="text"]:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+  background: white;
+}
+
+textarea { min-height: 120px; }
+textarea.short { min-height: 72px; }
+
+textarea::placeholder, input::placeholder {
+  color: var(--text-muted);
+  font-weight: 300;
+}
+
+/* ---- OPTION TILES ---- */
+.option-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.option-tile {
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  padding: 16px;
+  cursor: pointer;
+  transition: all var(--transition);
+  background: var(--bg);
+  text-align: center;
+}
+
+.option-tile:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.option-tile.selected {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  box-shadow: 0 0 0 3px var(--accent-glow);
+}
+
+.option-tile .tile-icon {
+  font-size: 1.5rem;
+  margin-bottom: 8px;
+  display: block;
+}
+
+.option-tile .tile-label {
+  font-weight: 500;
+  font-size: 0.92rem;
+  color: var(--text-primary);
+  display: block;
+}
+
+.option-tile .tile-desc {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  margin-top: 4px;
+  font-weight: 300;
+  display: block;
+}
+
+/* ---- PRIORITY TAGS ---- */
+.priority-section { margin-top: 16px; }
+
+.priority-section label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.tag-input-area {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: var(--tag-bg);
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  animation: popIn 0.2s ease-out;
+}
+
+.tag.must-have { background: var(--accent-light); color: var(--accent); }
+.tag.nice-to-have { background: var(--bg-warm); color: var(--text-secondary); }
+
+.tag .remove-tag {
+  cursor: pointer;
+  opacity: 0.5;
+  font-size: 0.75rem;
+  transition: opacity 0.2s;
+}
+
+.tag .remove-tag:hover { opacity: 1; }
+
+.add-tag-input {
+  border: 1.5px dashed var(--border);
+  border-radius: 20px;
+  padding: 6px 14px;
+  font-size: 0.85rem;
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text-primary);
+  background: transparent;
+  outline: none;
+  min-width: 140px;
+  transition: border-color var(--transition);
+}
+
+.add-tag-input:focus {
+  border-color: var(--accent);
+}
+
+.add-tag-input::placeholder { color: var(--text-muted); }
+
+/* ---- BUTTONS ---- */
+.nav-buttons {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 32px;
+  gap: 12px;
+}
+
+.btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 500;
+  border: none;
+  border-radius: var(--radius);
+  cursor: pointer;
+  padding: 14px 28px;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-primary {
+  background: var(--text-primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  background: #1A1715;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text-secondary);
+  padding: 14px 20px;
+}
+
+.btn-secondary:hover { color: var(--text-primary); }
+
+.btn-generate {
+  background: linear-gradient(135deg, var(--accent), #E8955A);
+  color: white;
+  font-weight: 600;
+  padding: 16px 32px;
+  font-size: 1rem;
+  width: 100%;
+  justify-content: center;
+  box-shadow: 0 4px 20px rgba(212, 118, 60, 0.3);
+}
+
+.btn-generate:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(212, 118, 60, 0.4);
+}
+
+.btn-icon { font-size: 1.1rem; }
+
+/* ---- OUTPUT SCREEN ---- */
+.output-screen {
+  animation: fadeUp 0.5s ease-out;
+}
+
+.output-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.output-header .success-icon {
+  width: 64px;
+  height: 64px;
+  background: var(--success-light);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  margin-bottom: 16px;
+}
+
+.output-header h2 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.6rem;
+  margin-bottom: 8px;
+}
+
+.output-header p {
+  color: var(--text-secondary);
+  font-weight: 300;
+}
+
+.spec-preview {
+  background: #1E1D1C;
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  margin-bottom: 24px;
+  overflow: auto;
+  max-height: 500px;
+  box-shadow: var(--shadow-lg);
+}
+
+.spec-preview pre {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #E8E3DD;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.spec-preview .spec-heading {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.spec-preview .spec-subheading {
+  color: #E8955A;
+  font-weight: 500;
+}
+
+.spec-preview .spec-tag {
+  color: #7AB87F;
+}
+
+.spec-preview .spec-comment {
+  color: #7A746D;
+}
+
+.output-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.action-btn {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  padding: 14px 20px;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.action-btn:hover {
+  border-color: var(--accent);
+  background: var(--accent-light);
+  transform: translateY(-1px);
+}
+
+.action-btn.copied {
+  border-color: var(--success);
+  background: var(--success-light);
+  color: var(--success);
+}
+
+.btn-new {
+  width: 100%;
+  justify-content: center;
+  background: transparent;
+  border: 1.5px solid var(--border);
+  color: var(--text-secondary);
+  border-radius: var(--radius);
+  padding: 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.btn-new:hover {
+  border-color: var(--text-primary);
+  color: var(--text-primary);
+}
+
+/* ---- TOAST ---- */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--text-primary);
+  color: white;
+  padding: 12px 24px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  font-weight: 500;
+  box-shadow: var(--shadow-lg);
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ---- ANIMATIONS ---- */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* ---- RESPONSIVE ---- */
+@media (max-width: 600px) {
+  .app-container { padding: 28px 16px 60px; }
+  .header h1 { font-size: 1.6rem; }
+  .question-card { padding: 28px 22px; }
+  .option-grid { grid-template-columns: 1fr; }
+  .output-actions { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container" id="app">
+  <!-- Populated by JS -->
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const QUESTIONS = [
+  {
+    id: 'problem',
+    number: 'The Idea',
+    title: 'What do you want James to build?',
+    hint: 'Describe the tool or thing you have in mind. Don\'t overthink it — just explain it like you\'d tell a friend.<br><em>e.g. "A checklist app for flying with Noah that we review before leaving the house"</em>',
+    type: 'textarea',
+    placeholder: 'I want a tool that...',
+    required: true
+  },
+  {
+    id: 'why',
+    number: 'The Why',
+    title: 'What problem does this solve?',
+    hint: 'What\'s annoying, stressful, or missing right now that this would fix?<br><em>e.g. "I\'m scared we\'ll forget something important and only realize at the airport"</em>',
+    type: 'textarea',
+    placeholder: 'The problem right now is...',
+    required: true
+  },
+  {
+    id: 'audience',
+    number: 'The Who',
+    title: 'Who is this for?',
+    hint: 'Just for us at home, or could other people use it too?',
+    type: 'options',
+    options: [
+      { value: 'just_us', icon: '🏠', label: 'Just us', desc: 'Personal family tool' },
+      { value: 'us_first', icon: '🌱', label: 'Us first, maybe others', desc: 'Start personal, could share' },
+      { value: 'others', icon: '✨', label: 'For Kat\'s brand', desc: 'Content or toolkit for Kat' },
+      { value: 'james_brand', icon: '⚡', label: 'For James\'s brand', desc: 'Content or toolkit piece' }
+    ],
+    required: true
+  },
+  {
+    id: 'done',
+    number: 'The Result',
+    title: 'What does "done" look like?',
+    hint: 'Imagine it\'s built and working perfectly. What are you doing with it? What do you see?<br><em>e.g. "I open it on my phone, check off items as I pack them, and it shows me what\'s left"</em>',
+    type: 'textarea',
+    placeholder: 'When it\'s done, I would...',
+    required: true
+  },
+  {
+    id: 'format',
+    number: 'The Shape',
+    title: 'How should it work?',
+    hint: 'Pick what feels right — or skip if you\'re not sure.',
+    type: 'options',
+    options: [
+      { value: 'web_app', icon: '🖥', label: 'Web page / app', desc: 'Open in a browser' },
+      { value: 'telegram', icon: '💬', label: 'Telegram bot', desc: 'Chat-based tool' },
+      { value: 'checklist', icon: '✅', label: 'Checklist / tracker', desc: 'Tick things off' },
+      { value: 'dashboard', icon: '📊', label: 'Dashboard', desc: 'See info at a glance' }
+    ],
+    required: false
+  },
+  {
+    id: 'features',
+    number: 'The Details',
+    title: 'Any must-haves or nice-to-haves?',
+    hint: 'Type a feature and press Enter. Click the label to toggle between must-have and nice-to-have.',
+    type: 'tags',
+    required: false
+  },
+  {
+    id: 'deadline',
+    number: 'The Timing',
+    title: 'When do you need it?',
+    hint: 'Is there a real deadline, or is this a "whenever" thing?',
+    type: 'options',
+    options: [
+      { value: 'asap', icon: '🔥', label: 'ASAP', desc: 'Need it very soon' },
+      { value: 'this_week', icon: '📅', label: 'This week', desc: 'Within a few days' },
+      { value: 'no_rush', icon: '🌿', label: 'No rush', desc: 'Whenever James gets to it' },
+      { value: 'specific', icon: '📌', label: 'Specific date', desc: 'I have a deadline' }
+    ],
+    required: false
+  },
+  {
+    id: 'deadline_detail',
+    number: 'The Timing',
+    title: 'What\'s the deadline?',
+    hint: 'When does this need to be ready?',
+    type: 'text',
+    placeholder: 'e.g. Before Friday, by next Monday...',
+    conditional: { field: 'deadline', value: 'specific' },
+    required: false
+  },
+  {
+    id: 'inspiration',
+    number: 'Inspiration',
+    title: 'Any examples or inspiration?',
+    hint: 'Anything that looks or feels like what you\'re imagining? Apps, websites, screenshots — or just skip this.',
+    type: 'textarea',
+    class: 'short',
+    placeholder: 'It should feel like... / I saw this app that...',
+    required: false
+  }
+];
+
+let currentStep = 0;
+let answers = {};
+let tags = { must: [], nice: [] };
+
+function getVisibleQuestions() {
+  return QUESTIONS.filter(q => {
+    if (!q.conditional) return true;
+    return answers[q.conditional.field] === q.conditional.value;
+  });
+}
+
+function showToast(message) {
+  const toast = document.getElementById('toast');
+  toast.textContent = message;
+  toast.classList.add('show');
+  setTimeout(() => toast.classList.remove('show'), 2400);
+}
+
+function render() {
+  const app = document.getElementById('app');
+  const visible = getVisibleQuestions();
+  const total = visible.length;
+
+  if (currentStep >= total) {
+    renderOutput();
+    return;
+  }
+
+  const q = visible[currentStep];
+  const progress = ((currentStep) / total) * 100;
+
+  app.innerHTML = `
+    <div class="header">
+      <div class="header-icon">💡</div>
+      <h1>Idea → Build</h1>
+      <p>Tell me your idea and I'll write the spec for James</p>
+    </div>
+
+    <div class="progress-container">
+      <div class="progress-bar">
+        <div class="progress-fill" style="width: ${progress}%"></div>
+      </div>
+      <div class="progress-label">
+        <span>${q.number}</span>
+        <span>${currentStep + 1} of ${total}</span>
+      </div>
+    </div>
+
+    <div class="question-card">
+      <div class="question-number"><span class="dot"></span>${q.number}</div>
+      <h2>${q.title}</h2>
+      <div class="hint">${q.hint}</div>
+      ${renderInput(q)}
+      <div class="nav-buttons">
+        ${currentStep > 0 ? '<button class="btn btn-secondary" onclick="goBack()">← Back</button>' : '<div></div>'}
+        ${currentStep === total - 1
+          ? '<button class="btn btn-generate" onclick="goNext()">✨ Generate Spec</button>'
+          : `<button class="btn btn-primary" onclick="goNext()">Continue <span class="btn-icon">→</span></button>`
+        }
+      </div>
+    </div>
+  `;
+
+  // Focus input
+  setTimeout(() => {
+    const input = app.querySelector('textarea, input[type="text"], .add-tag-input');
+    if (input && q.type !== 'options') input.focus();
+  }, 100);
+}
+
+function renderInput(q) {
+  if (q.type === 'textarea') {
+    return `<textarea class="${q.class || ''}" placeholder="${q.placeholder || ''}" id="input-${q.id}" onkeydown="handleTextareaKey(event)">${answers[q.id] || ''}</textarea>`;
+  }
+
+  if (q.type === 'text') {
+    return `<input type="text" placeholder="${q.placeholder || ''}" id="input-${q.id}" value="${answers[q.id] || ''}" onkeydown="if(event.key==='Enter')goNext()">`;
+  }
+
+  if (q.type === 'options') {
+    return `<div class="option-grid">
+      ${q.options.map(opt => `
+        <div class="option-tile ${answers[q.id] === opt.value ? 'selected' : ''}"
+             onclick="selectOption('${q.id}', '${opt.value}')">
+          <span class="tile-icon">${opt.icon}</span>
+          <span class="tile-label">${opt.label}</span>
+          <span class="tile-desc">${opt.desc}</span>
+        </div>
+      `).join('')}
+    </div>`;
+  }
+
+  if (q.type === 'tags') {
+    return `
+      <div class="priority-section">
+        <label>🔴 Must-haves</label>
+        <div class="tag-input-area" id="must-tags">
+          ${tags.must.map((t, i) => `<span class="tag must-have">${t} <span class="remove-tag" onclick="removeTag('must', ${i})">✕</span></span>`).join('')}
+          <input class="add-tag-input" placeholder="Type + Enter" onkeydown="addTag(event, 'must')">
+        </div>
+      </div>
+      <div class="priority-section" style="margin-top: 20px;">
+        <label>🟡 Nice-to-haves</label>
+        <div class="tag-input-area" id="nice-tags">
+          ${tags.nice.map((t, i) => `<span class="tag nice-to-have">${t} <span class="remove-tag" onclick="removeTag('nice', ${i})">✕</span></span>`).join('')}
+          <input class="add-tag-input" placeholder="Type + Enter" onkeydown="addTag(event, 'nice')">
+        </div>
+      </div>
+    `;
+  }
+
+  return '';
+}
+
+function handleTextareaKey(e) {
+  if (e.key === 'Enter' && e.metaKey) goNext();
+}
+
+function selectOption(id, value) {
+  answers[id] = value;
+  render();
+}
+
+function addTag(e, type) {
+  if (e.key === 'Enter' && e.target.value.trim()) {
+    tags[type].push(e.target.value.trim());
+    e.target.value = '';
+    render();
+  }
+}
+
+function removeTag(type, index) {
+  tags[type].splice(index, 1);
+  render();
+}
+
+function saveCurrentAnswer() {
+  const visible = getVisibleQuestions();
+  const q = visible[currentStep];
+  if (!q) return;
+
+  if (q.type === 'textarea') {
+    const el = document.getElementById(`input-${q.id}`);
+    if (el) answers[q.id] = el.value;
+  } else if (q.type === 'text') {
+    const el = document.getElementById(`input-${q.id}`);
+    if (el) answers[q.id] = el.value;
+  }
+  // tags are saved directly
+}
+
+function goNext() {
+  saveCurrentAnswer();
+  const visible = getVisibleQuestions();
+  const q = visible[currentStep];
+
+  if (q.required && !answers[q.id] && q.type !== 'tags') {
+    showToast('Please fill this in before continuing');
+    return;
+  }
+
+  currentStep++;
+  // Skip conditional questions whose conditions aren't met
+  const newVisible = getVisibleQuestions();
+  if (currentStep < newVisible.length) {
+    const next = newVisible[currentStep];
+    if (next.conditional && answers[next.conditional.field] !== next.conditional.value) {
+      currentStep++;
+    }
+  }
+
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function goBack() {
+  saveCurrentAnswer();
+  currentStep--;
+  const visible = getVisibleQuestions();
+  if (currentStep >= 0) {
+    const prev = visible[currentStep];
+    if (prev && prev.conditional && answers[prev.conditional.field] !== prev.conditional.value) {
+      currentStep--;
+    }
+  }
+  if (currentStep < 0) currentStep = 0;
+  render();
+}
+
+function generateSpec() {
+  const audienceMap = {
+    'just_us': 'Personal/family use only',
+    'us_first': 'Personal first, potentially shareable later',
+    'others': 'Kat\'s brand — content or toolkit piece',
+    'james_brand': 'James\'s ADHD Systems Strategist brand content/toolkit'
+  };
+
+  const formatMap = {
+    'web_app': 'Web application (browser-based)',
+    'telegram': 'Telegram bot',
+    'checklist': 'Interactive checklist / tracker',
+    'dashboard': 'Dashboard / overview display'
+  };
+
+  const deadlineMap = {
+    'asap': '🔥 ASAP — urgent',
+    'this_week': 'This week',
+    'no_rush': 'No rush — backlog',
+    'specific': answers.deadline_detail || 'Specific date (not provided)'
+  };
+
+  const mustHaves = tags.must.length ? tags.must.map(t => `  - ${t}`).join('\n') : '  (none specified)';
+  const niceToHaves = tags.nice.length ? tags.nice.map(t => `  - ${t}`).join('\n') : '  (none specified)';
+
+  // Determine suggested tech stack
+  let techStack = '';
+  const fmt = answers.format;
+  if (fmt === 'web_app' || fmt === 'checklist' || fmt === 'dashboard') {
+    techStack = `
+## Suggested Tech Stack
+- **Frontend**: Single-file HTML/CSS/JS (or React if complex)
+- **Styling**: Tailwind CSS or clean vanilla CSS
+- **Data**: LocalStorage for personal use, Supabase if shared
+- **Hosting**: Vercel, Netlify, or local
+- **Mobile**: Responsive design, PWA-capable`;
+  } else if (fmt === 'telegram') {
+    techStack = `
+## Suggested Tech Stack
+- **Runtime**: Node.js or Python
+- **Bot framework**: Grammy (Node) or python-telegram-bot
+- **Data**: Supabase or JSON file
+- **Hosting**: Railway, Fly.io, or local`;
+  } else {
+    techStack = `
+## Suggested Tech Stack
+- Determine based on format requirements above
+- Default to single-file HTML/CSS/JS for simplicity
+- Use Supabase if persistence is needed`;
+  }
+
+  return `# 🛠 BUILD SPEC — Generated by Idea → Build
+# Submitted by: Kat
+# Date: ${new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
+
+---
+
+## Overview
+${answers.problem || '(not provided)'}
+
+## Problem Statement
+${answers.why || '(not provided)'}
+
+## Target User
+${audienceMap[answers.audience] || '(not specified)'}
+
+## Success Criteria (Definition of Done)
+${answers.done || '(not provided)'}
+
+## Format / Platform
+${formatMap[answers.format] || '(not specified — builder decides)'}
+${techStack}
+
+## Requirements
+
+### Must-Haves
+${mustHaves}
+
+### Nice-to-Haves
+${niceToHaves}
+
+## Timeline
+${deadlineMap[answers.deadline] || 'No deadline set'}
+
+## Inspiration / References
+${answers.inspiration || '(none provided)'}
+
+---
+
+## Claude Code Implementation Prompt
+
+Build the following tool based on this spec:
+
+**What**: ${answers.problem || '(see overview)'}
+**Why**: ${answers.why || '(see problem statement)'}
+**Format**: ${formatMap[answers.format] || 'Web app (default)'}
+**Done when**: ${answers.done || '(see success criteria)'}
+${tags.must.length ? `**Must include**: ${tags.must.join(', ')}` : ''}
+${tags.nice.length ? `**Nice to have**: ${tags.nice.join(', ')}` : ''}
+
+Build this as a clean, polished, mobile-friendly tool. Use modern best practices. Keep it simple but well-designed. Ship a working V1 — no placeholders.
+`;
+}
+
+function renderOutput() {
+  const spec = generateSpec();
+  const app = document.getElementById('app');
+
+  app.innerHTML = `
+    <div class="output-screen">
+      <div class="output-header">
+        <div class="success-icon">✅</div>
+        <h2>Spec ready for James</h2>
+        <p>Here's the build spec generated from your idea</p>
+      </div>
+
+      <div class="spec-preview">
+        <pre>${formatSpecForDisplay(spec)}</pre>
+      </div>
+
+      <div class="output-actions">
+        <button class="action-btn" onclick="copySpec(this)" id="btn-copy">
+          📋 Copy to clipboard
+        </button>
+        <button class="action-btn" onclick="downloadSpec()">
+          💾 Download .md file
+        </button>
+        <button class="action-btn" onclick="shareViaTelegram()">
+          💬 Send via Telegram
+        </button>
+        <button class="action-btn" onclick="copyForClaude(this)">
+          🤖 Copy Claude Code prompt
+        </button>
+      </div>
+
+      <button class="btn-new" onclick="startOver()">
+        ← Start a new idea
+      </button>
+    </div>
+  `;
+}
+
+function formatSpecForDisplay(spec) {
+  return spec
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/^(# .+)$/gm, '<span class="spec-heading">$1</span>')
+    .replace(/^(## .+)$/gm, '<span class="spec-subheading">$1</span>')
+    .replace(/^(### .+)$/gm, '<span class="spec-tag">$1</span>')
+    .replace(/(\*\*.+?\*\*)/g, '<span style="color:#E8E3DD;font-weight:500">$1</span>')
+    .replace(/^(---.*)$/gm, '<span class="spec-comment">$1</span>');
+}
+
+function getFullSpec() {
+  return generateSpec();
+}
+
+function getClaudePrompt() {
+  const spec = generateSpec();
+  const promptSection = spec.split('## Claude Code Implementation Prompt')[1];
+  return promptSection ? promptSection.trim() : spec;
+}
+
+function copySpec(btn) {
+  navigator.clipboard.writeText(getFullSpec()).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = '✅ Copied!';
+    showToast('Full spec copied to clipboard');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '📋 Copy to clipboard';
+    }, 2000);
+  });
+}
+
+function copyForClaude(btn) {
+  navigator.clipboard.writeText(getFullSpec()).then(() => {
+    btn.classList.add('copied');
+    btn.innerHTML = '✅ Copied!';
+    showToast('Claude Code prompt copied');
+    setTimeout(() => {
+      btn.classList.remove('copied');
+      btn.innerHTML = '🤖 Copy Claude Code prompt';
+    }, 2000);
+  });
+}
+
+function downloadSpec() {
+  const spec = getFullSpec();
+  const blob = new Blob([spec], { type: 'text/markdown' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const title = (answers.problem || 'idea').slice(0, 40).replace(/[^a-zA-Z0-9 ]/g, '').trim().replace(/\s+/g, '-').toLowerCase();
+  a.href = url;
+  a.download = `build-spec-${title}.md`;
+  a.click();
+  URL.revokeObjectURL(url);
+  showToast('Spec downloaded as markdown');
+}
+
+function shareViaTelegram() {
+  const spec = getFullSpec();
+  const encoded = encodeURIComponent(spec);
+  // Try to open Telegram with the spec content
+  window.open(`https://t.me/share/url?text=${encoded}`, '_blank');
+  showToast('Opening Telegram...');
+}
+
+function startOver() {
+  currentStep = 0;
+  answers = {};
+  tags = { must: [], nice: [] };
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Initialize
+render();
+</script>
+</body>
+</html>
